@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>SaldoCerto — Gestão Financeira</title>
+
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0f2d59",
+            "primary-container": "#0f2d59",
+            "on-primary": "#ffffff",
+            "secondary": "#059669",
+            "tertiary": "#107246",
+            "tertiary-fixed": "#d1fae5",
+            "on-tertiary-fixed-variant": "#0d5c3a",
+            "surface": "#f8f9ff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#eff4ff",
+            "surface-container": "#e5eeff",
+            "surface-container-high": "#dce9ff",
+            "surface-container-highest": "#d3e4fe",
+            "on-surface": "#0b1c30",
+            "on-surface-variant": "#434655",
+            "on-secondary-container": "#565e74",
+            "secondary-container": "#dae2fd",
+            "outline": "#737686",
+            "outline-variant": "#c3c6d7",
+            "error": "#ba1a1a",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+            "inverse-surface": "#213145",
+            "inverse-on-surface": "#eaf1ff"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          fontFamily: {
+            sans: ["Inter", "Open Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="CSS.CSS" />
+</head>
+<body class="bg-surface dark:bg-[#08111f] text-on-surface dark:text-slate-100 min-h-screen antialiased transition-colors duration-200">
+
+  <svg aria-hidden="true" class="a11y-filter-defs" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="a11y-protanopia"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0 0.558 0.442 0 0 0 0 0.242 0.758 0 0 0 0 0 1 0"/></filter>
+      <filter id="a11y-deuteranopia"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0 0.7 0.3 0 0 0 0 0.3 0.7 0 0 0 0 0 1 0"/></filter>
+      <filter id="a11y-tritanopia"><feColorMatrix type="matrix" values="0.95 0.05 0 0 0 0 0.433 0.567 0 0 0 0.475 0.525 0 0 0 0 0 1 0"/></filter>
+    </defs>
+  </svg>
+  <a class="skip-link" href="#app-content">Pular para o conteúdo principal</a>
+  <!-- TELA DE LOGIN -->
+  <section id="login-screen" class="min-h-screen w-full flex flex-col items-center justify-center p-4 bg-surface dark:bg-[#08111f] fade-in relative">
+    <button
+      id="btn-theme-login"
+      type="button"
+      title="Alternar tema claro/escuro"
+      class="fixed top-4 right-4 p-2.5 rounded-xl bg-surface-container-lowest dark:bg-[#111d30] border border-outline-variant/40 dark:border-slate-700 text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800 transition-colors shadow-sm flex items-center gap-1.5 text-xs font-medium"
+    >
+      <span class="theme-icon material-symbols-outlined text-[18px]">dark_mode</span>
+      <span class="theme-label hidden sm:inline">Modo Escuro</span>
+    </button>
+
+    <div class="w-full max-w-md bg-surface-container-lowest dark:bg-[#111d30] rounded-2xl shadow-sm border border-outline-variant/40 dark:border-slate-800 p-6 sm:p-8 flex flex-col">
+      <div class="flex flex-col items-center text-center">
+        <img src="assets/logo-saldocerto.svg" alt="Saldo Certo" class="h-12 w-auto object-contain mb-3 dark:brightness-125" />
+        <h1 class="text-xl font-bold text-on-surface dark:text-white">Acesse sua conta</h1>
+        <p class="text-sm text-on-surface-variant dark:text-slate-400 mt-1">
+          Gerencie suas finanças pessoais, entradas e despesas com simplicidade.
+        </p>
+      </div>
+
+      <form id="login-form" class="flex flex-col mt-6 space-y-4">
+        <div class="flex flex-col space-y-1">
+          <label class="text-[13px] font-medium text-on-surface dark:text-slate-200" for="email">E-mail</label>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-on-surface-variant dark:text-slate-400 text-[20px] pointer-events-none">mail</span>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              value="carlos.silva@email.com"
+              placeholder="seu.email@exemplo.com"
+              class="w-full h-10 pl-10 pr-3 rounded-lg bg-surface dark:bg-[#0b1526] text-on-surface dark:text-slate-100 text-sm border border-outline-variant/50 dark:border-slate-700 focus:bg-white dark:focus:bg-[#0f1c33] focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-emerald-400"
+            />
+          </div>
+        </div>
+
+        <div class="flex flex-col space-y-1">
+          <div class="flex items-center justify-between">
+            <label class="text-[13px] font-medium text-on-surface dark:text-slate-200" for="senha">Senha</label>
+            <button id="btn-forgot-password" type="button" class="text-xs font-medium text-primary dark:text-emerald-400 hover:underline">
+              Esqueceu a senha?
+            </button>
+          </div>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-on-surface-variant dark:text-slate-400 text-[20px] pointer-events-none">lock</span>
+            <input
+              id="senha"
+              name="senha"
+              type="password"
+              required
+              value="123456"
+              placeholder="••••••••"
+              class="w-full h-10 pl-10 pr-10 rounded-lg bg-surface dark:bg-[#0b1526] text-on-surface dark:text-slate-100 text-sm border border-outline-variant/50 dark:border-slate-700 focus:bg-white dark:focus:bg-[#0f1c33] focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-emerald-400"
+            />
+            <button
+              id="togglePassword"
+              type="button"
+              aria-label="Exibir ou ocultar senha"
+              class="absolute right-3 text-on-surface-variant dark:text-slate-400 hover:text-on-surface dark:hover:text-white transition-colors flex items-center justify-center"
+            >
+              <span id="eyeIcon" class="material-symbols-outlined text-[20px]">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-2 pt-1">
+          <input id="lembrar" type="checkbox" checked class="w-4 h-4 rounded border-outline-variant dark:border-slate-600 text-primary focus:ring-primary" />
+          <label for="lembrar" class="text-xs text-on-surface-variant dark:text-slate-400 cursor-pointer select-none">Lembrar de mim</label>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full h-11 bg-primary hover:bg-[#0a1f3d] dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white text-sm font-semibold rounded-lg flex items-center justify-center gap-2 transition-colors shadow-sm mt-2"
+        >
+          <span>Entrar na plataforma</span>
+          <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        </button>
+
+        <div class="relative flex items-center justify-center my-3">
+          <div class="w-full h-[1px] bg-outline-variant/40 dark:bg-slate-700"></div>
+          <span class="absolute bg-surface-container-lowest dark:bg-[#111d30] px-2.5 text-[11px] font-semibold text-on-surface-variant dark:text-slate-400 uppercase tracking-wider">
+            OU
+          </span>
+        </div>
+
+        <button
+          id="btn-register-demo"
+          type="button"
+          class="w-full h-10 rounded-lg bg-surface dark:bg-[#0b1526] hover:bg-surface-container dark:hover:bg-slate-800 text-on-surface dark:text-slate-200 text-xs font-semibold border border-outline-variant/40 dark:border-slate-700 flex items-center justify-center transition-colors"
+        >
+          Não tem uma conta? Cadastre-se
+        </button>
+      </form>
+
+      <div class="mt-6 flex items-center justify-center gap-1.5 text-[#0d5c3a] dark:text-emerald-300 bg-[#e8f6f0] dark:bg-emerald-950/50 border border-[#bce8d4] dark:border-emerald-800/60 rounded-lg py-2 px-3">
+        <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+        <span class="text-xs font-medium">Ambiente de Controle Financeiro Seguro</span>
+      </div>
+    </div>
+
+    <footer class="w-full max-w-md mt-4 flex flex-col sm:flex-row items-center justify-between text-on-surface-variant dark:text-slate-400 text-xs px-1 gap-2">
+      <div class="flex items-center gap-3">
+        <button data-toast="Termos de Uso do SaldoCerto" type="button" class="hover:text-on-surface dark:hover:text-white transition-colors">Termos de Uso</button>
+        <span>•</span>
+        <button data-toast="Política de Privacidade do SaldoCerto" type="button" class="hover:text-on-surface dark:hover:text-white transition-colors">Privacidade</button>
+      </div>
+      <span>SaldoCerto © 2026</span>
+    </footer>
+  </section>
+
+  <!-- DASHBOARD PRINCIPAL -->
+  <div id="dashboard-shell" class="hidden">
+    <!-- Backdrop mobile sidebar -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-950/50 z-40 hidden lg:hidden"></div>
+
+    <aside id="app-sidebar" class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest dark:bg-[#0f192b] border-r border-outline-variant/30 dark:border-slate-800 z-50 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="flex flex-col">
+        <div class="h-16 flex items-center justify-between px-5 border-b border-outline-variant/20 dark:border-slate-800">
+          <a href="#visao-geral" class="flex items-center">
+            <img src="assets/logo-saldocerto.svg" alt="SaldoCerto Logo" class="h-14 w-auto object-contain dark:brightness-125" />
+          </a>
+          <button id="btn-close-sidebar" type="button" class="lg:hidden p-1.5 rounded-lg text-on-surface-variant dark:text-slate-400 hover:bg-surface-container-high dark:hover:bg-slate-800">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <nav id="main-nav" class="flex flex-col p-3 gap-1">
+          <a data-path="visao-geral" href="#visao-geral" class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800/70 hover:text-on-surface dark:hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span>Visão Geral</span>
+          </a>
+          <a data-path="entradas" href="#entradas" class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800/70 hover:text-on-surface dark:hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[20px] text-tertiary dark:text-emerald-400">arrow_upward</span>
+            <span>Entradas</span>
+          </a>
+          <a data-path="gastos" href="#gastos" class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800/70 hover:text-on-surface dark:hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[20px] text-error dark:text-rose-400">arrow_downward</span>
+            <span>Gastos</span>
+          </a>
+          <a data-path="contas-a-pagar" href="#contas-a-pagar" class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800/70 hover:text-on-surface dark:hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[20px]">calendar_today</span>
+            <span>Contas a Pagar</span>
+          </a>
+          <a data-path="metas" href="#metas" class="nav-link flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800/70 hover:text-on-surface dark:hover:text-white transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px] text-secondary dark:text-emerald-400">savings</span>
+              <span>Metas & Reserva</span>
+            </span>
+            <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-500/15 text-secondary dark:text-emerald-300">Novo</span>
+          </a>
+          <a data-path="relatorios" href="#relatorios" class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800/70 hover:text-on-surface dark:hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[20px]">bar_chart</span>
+            <span>Relatórios</span>
+          </a>
+          <a data-path="configuracoes" href="#configuracoes" class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800/70 hover:text-on-surface dark:hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <span>Configurações</span>
+          </a>
+          <a data-path="acessibilidade" href="#acessibilidade" class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800/70 hover:text-on-surface dark:hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[20px]">accessibility_new</span>
+            <span>Acessibilidade</span>
+          </a>
+          <a data-path="assistente" href="#assistente" class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800/70 hover:text-on-surface dark:hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[20px]">forum</span>
+            <span>Assistente IA</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-3 border-t border-outline-variant/20 dark:border-slate-800 flex flex-col gap-2 bg-surface-container-low/50 dark:bg-[#0b1322]">
+        <div class="p-2.5 bg-surface-container-lowest dark:bg-[#132038] rounded-lg border border-outline-variant/40 dark:border-slate-700/80 flex flex-col">
+          <span class="text-[11px] font-semibold text-on-surface-variant dark:text-slate-400">Saldo Total Atual</span>
+          <span id="sidebar-saldo-total" class="text-sm font-bold text-on-surface dark:text-emerald-400 mt-0.5">R$ 14.850,00</span>
+        </div>
+        <button id="btn-logout" type="button" class="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-on-surface-variant dark:text-slate-400 hover:text-error dark:hover:text-rose-400 transition-colors rounded-lg text-left">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
+          <span>Encerrar sessão</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="lg:pl-64">
+      <header class="fixed top-0 left-0 lg:left-64 right-0 h-16 bg-surface-container-lowest dark:bg-[#0f192b] border-b border-outline-variant/30 dark:border-slate-800 z-30 px-4 sm:px-6 flex items-center justify-between shadow-[0_1px_8px_rgba(0,0,0,0.02)]">
+        <div class="flex items-center gap-3 w-80 max-w-full">
+          <button id="btn-open-sidebar" type="button" aria-label="Abrir menu" class="lg:hidden p-2 rounded-lg text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800">
+            <span class="material-symbols-outlined text-[22px]">menu</span>
+          </button>
+          <div class="relative w-full">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline dark:text-slate-400 text-[18px]">search</span>
+            <input
+              id="global-search"
+              type="text"
+              placeholder="Buscar transação ou meta..."
+              class="w-full h-10 pl-9 pr-3 rounded-lg border border-outline-variant dark:border-slate-700 bg-surface dark:bg-[#091220] text-sm text-on-surface dark:text-slate-100 placeholder:text-outline dark:placeholder:text-slate-500 focus:outline-none focus:border-primary dark:focus:border-emerald-400 focus:ring-1 focus:ring-primary dark:focus:ring-emerald-400"
+            />
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="btn-theme-toggle" type="button" title="Alternar Modo Escuro" class="p-1.5 rounded-lg text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800 hover:text-on-surface dark:hover:text-white transition-colors">
+            <span class="theme-icon material-symbols-outlined text-[20px]">dark_mode</span>
+          </button>
+          <button id="btn-help" type="button" title="Ajuda e Suporte" class="p-1.5 rounded-lg text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800 hover:text-on-surface dark:hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[20px]">help_outline</span>
+          </button>
+          <button id="btn-notify" type="button" title="Notificações" class="relative p-1.5 rounded-lg text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800 hover:text-on-surface dark:hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest dark:ring-[#0f192b]"></span>
+          </button>
+          <div class="h-6 w-[1px] bg-outline-variant/40 dark:bg-slate-700"></div>
+          <div class="flex items-center gap-2.5 pl-1">
+            <div class="text-right hidden sm:flex flex-col">
+              <span id="header-user-name" class="text-xs font-semibold text-on-surface dark:text-white leading-none">Carlos Silva</span>
+              <span id="header-user-email" class="text-[11px] text-on-surface-variant dark:text-slate-400 leading-none mt-1">carlos.silva@email.com</span>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-primary dark:bg-emerald-600 flex items-center justify-center">
+              <span class="material-symbols-outlined text-white text-[18px]">person</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="app-content" class="w-full pt-16 bg-surface dark:bg-[#08111f] min-h-screen transition-colors duration-200"></main>
+    </div>
+  </div>
+
+  <!-- Toast Global -->
+  <div id="saldocerto-toast" class="fixed bottom-6 right-6 z-[60] transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-inverse-surface dark:bg-slate-800 text-inverse-on-surface dark:text-slate-100 border border-transparent dark:border-slate-700 px-4 py-2.5 rounded-xl shadow-xl flex items-center gap-2.5">
+    <span class="material-symbols-outlined text-[#34d399] text-[20px]">check_circle</span>
+    <span id="saldocerto-toast-msg" class="text-xs font-medium">Operação concluída.</span>
+  </div>
+
+  <script src="JS.JS"></script>
+</body>
+</html>

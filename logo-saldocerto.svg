@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 370" width="680" height="370">
+  
+  <g id="icone-saldo-certo">
+    
+    <path d="M182 180 H214 V196 L198 212 L182 196 Z" fill="#14355a" />
+
+    
+    <path d="M222 148 H254 V167 L222 198 Z" fill="#1c4c5f" />
+    <path d="M222 251 L254 220 V279 H222 Z" fill="#10926e" />
+
+    
+    <path d="M262 115 H294 V127 L262 158 Z" fill="#1d4c5e" />
+    <path d="M262 212 L294 181 V279 H262 Z" fill="#0b966d" />
+
+    
+    <path d="M137 222 L162 197 L198 233 L334 99 L336 101 L198 280 Z" fill="#14355a" />
+  </g>
+
+  
+  <g id="texto-saldo-certo" fill="#163659" font-family="&#39;Montserrat&#39;, &#39;Poppins&#39;, &#39;Segoe UI&#39;, Arial, sans-serif" font-weight="800">
+    <text x="330" y="184" font-size="76" letter-spacing="-1.5">Saldo</text>
+    <text x="330" y="248" font-size="76" letter-spacing="-1.5">Certo</text>
+  </g>
+</svg>
